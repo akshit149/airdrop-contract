@@ -5,8 +5,7 @@ const csv = require("csv-parser");
 // Configuration
 const WEBSOCKET_PROVIDER_URL = "wss://socket-testnet.qubetics.work"; // Replace with your WebSocket URL
 const CONTRACT_ADDRESS = "0x42074E242779D6f52687Ad4a73EE6bA9601e6080"; // Replace with your contract address
-const PRIVATE_KEY =
-  "d615610ab9435f7be2c82e87d6f62c06c75aeb63a2ba6a5cb55260a38ae4cfa4"; // Replace with your private key
+const PRIVATE_KEY = ""; // Replace with your private key
 const CSV_FILE_PATH = "./addresses.csv"; // Path to your CSV file
 
 // Contract function signatures
