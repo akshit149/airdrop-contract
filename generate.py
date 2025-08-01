@@ -7,7 +7,7 @@ def generate_address():
     return '0x' + ''.join(random.choice(hex_chars) for _ in range(40))
 
 addresses = set()
-while len(addresses) < 200:
+while len(addresses) < 2000:
     addresses.add(generate_address())
 
 

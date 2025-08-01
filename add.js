@@ -2,38 +2,31 @@ const { ethers } = require("ethers");
 const fs = require("fs");
 const csv = require("csv-parser");
 
-// Configuration
-const WEBSOCKET_PROVIDER_URL = "wss://socket-testnet.qubetics.work"; // Replace with your WebSocket URL
-const CONTRACT_ADDRESS = "0x42074E242779D6f52687Ad4a73EE6bA9601e6080"; // Replace with your contract address
-const PRIVATE_KEY = ""; // Replace with your private key
-const CSV_FILE_PATH = "./addresses.csv"; // Path to your CSV file
+const WEBSOCKET_PROVIDER_URL = "wss://socket-testnet.qubetics.work";
+const CONTRACT_ADDRESS = "0xEE06a0a52ec6ACD523dc8a757cAB5053B5A7aA2e";
+const PRIVATE_KEY =
+  "d615610ab9435f7be2c82e87d6f62c06c75aeb63a2ba6a5cb55260a38ae4cfa4";
+const CSV_FILE_PATH = "./addresses.csv";
 
-// Contract function signatures
 const ADD_BENEFICIARIES_SIG = "addBeneficiaries(address[],uint256[])";
 const GET_COUNT_SIG = "getEligibleAddressCount()";
 
-// Batch size for processing (to avoid gas limit issues)
 const BATCH_SIZE = 100;
 
 async function addBeneficiariesFromCSV() {
   try {
     console.log("🚀 Starting beneficiaries addition process...");
-
-    // Setup provider and wallet
     const provider = new ethers.WebSocketProvider(WEBSOCKET_PROVIDER_URL);
     const wallet = new ethers.Wallet(PRIVATE_KEY, provider);
 
-    console.log("📡 Connected to blockchain");
-    console.log("👤 Wallet address:", wallet.address);
+    console.log(" Connected to blockchain");
+    console.log(" Wallet address:", wallet.address);
 
-    // Read and parse CSV file
     const beneficiaries = await readCSVFile(CSV_FILE_PATH);
     console.log(`📄 Loaded ${beneficiaries.length} beneficiaries from CSV`);
 
-    // Validate data
     validateBeneficiaries(beneficiaries);
 
-    // Process in batches
     const batches = createBatches(beneficiaries, BATCH_SIZE);
     console.log(
       `📦 Processing ${batches.length} batches of ${BATCH_SIZE} addresses each`
